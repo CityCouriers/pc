@@ -23,7 +23,7 @@ install_hint() {
         pinact) echo "winget install --id suzuki-shunsuke.pinact --exact" ;;
         shellcheck) echo "winget install --id koalaman.shellcheck --exact" ;;
         yamllint) echo "uv tool install yamllint==1.38.0" ;;
-        check-jsonschema) echo "uv tool install check-jsonschema==0.39.0" ;;
+        check-jsonschema) echo "uv tool install check-jsonschema==0.40.0" ;;
         *) echo "zob. docs/bramki.md" ;;
     esac
 }
@@ -56,7 +56,7 @@ expect_fail() {
         status=1
         return
     fi
-    if ! printf '%s' "$output" | grep -q -- "$needle"; then
+    if ! grep -q -- "$needle" <<<"$output"; then
         echo "BŁĄD [$gate]: kontrola ujemna padła (kod $rc), ale w wyjściu brak '$needle'. Inna przyczyna albo plik nieobjęty." >&2
         status=1
         return

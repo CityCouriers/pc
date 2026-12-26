@@ -23,7 +23,7 @@ expect_fail() {
         return
     fi
 
-    if ! printf '%s' "$output" | grep -q -- "$needle"; then
+    if ! grep -q -- "$needle" <<<"$output"; then
         echo "BŁĄD [$name]: kod $rc, ale w wyjściu brak '$needle'. Bramka padła z innego powodu albo nie objęła pliku."
         status=1
         return

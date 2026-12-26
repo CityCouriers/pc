@@ -85,11 +85,11 @@ Bramki plików GitHub (hook uruchamia je tylko przy zmianie `.github/**`, `.sh`,
 
 ```bash
 winget install --id rhysd.actionlint --exact --version 1.7.12
-winget install --id zizmor.zizmor --exact --version 1.32.0
+winget install --id zizmor.zizmor --exact --version 1.33.1
 winget install --id suzuki-shunsuke.pinact --exact --version 5.0.2
-winget install --id koalaman.shellcheck --exact --version 0.11.0
+winget install --id koalaman.shellcheck --exact --version 0.12.0
 uv tool install yamllint==1.38.0
-uv tool install check-jsonschema==0.39.0
+uv tool install check-jsonschema==0.40.0
 ```
 
 Zmiany idą przez Pull Request z zielonym `quality-gate`. Commit przez hook, bez `--no-verify`.
