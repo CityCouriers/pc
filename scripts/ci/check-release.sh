@@ -8,7 +8,7 @@ tag="${1:?użycie: check-release.sh vX.Y.Z}"
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 cd "${PC_REPO_ROOT:-$script_dir/../..}"
 
-if ! printf '%s' "$tag" | grep -q -E '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$'; then
+if ! grep -q -E '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$' <<<"$tag"; then
     echo "BŁĄD: tag '$tag' nie jest wersją SemVer w postaci vX.Y.Z." >&2
     exit 1
 fi
